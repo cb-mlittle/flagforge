@@ -1,0 +1,6 @@
+@FlagForge_HostAddress = http://localhost:5274
+
+GET {{FlagForge_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
