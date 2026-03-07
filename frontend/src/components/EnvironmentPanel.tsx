@@ -107,7 +107,7 @@ export function EnvironmentPanel({ selectedEnv, onSelectEnv, onEnvDeleted }: Env
                   <Input id="pass" type="password" required value={newEnv.db_pass} onChange={e => setNewEnv({...newEnv, db_pass: e.target.value})} />
                 </div>
               </div>
-              <Button type="submit" className="w-full">Create Environment</Button>
+              <Button type="submit" className="w-full">Connect to Environment</Button>
             </form>
           </DialogContent>
         </Dialog>

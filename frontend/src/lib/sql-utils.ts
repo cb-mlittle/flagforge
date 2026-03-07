@@ -1,7 +1,7 @@
 import { FeatureFlag, ChangeType } from './types';
 
 export function generateSQL(type: ChangeType, flag: FeatureFlag): string {
-  const table = 'feature_flags';
+  const table = 'dbo.config';
   const truncatedUser = flag.last_mod_user.split('@')[0];
   
   switch (type) {

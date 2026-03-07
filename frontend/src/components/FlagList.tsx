@@ -56,6 +56,7 @@ export function FlagList({ envLabel, onTrackChange }: FlagListProps) {
   const [flags, setFlags] = React.useState<FeatureFlag[]>([]);
   const [envs, setEnvs] = React.useState<Environment[]>([]);
   const [search, setSearch] = React.useState('');
+  const [searchDisplay, setSearchDisplay] = React.useState('');
   const [isEditing, setIsEditing] = React.useState(false);
   const [editingFlag, setEditingFlag] = React.useState<Partial<FeatureFlag>>({});
   const [selectedIds, setSelectedIds] = React.useState<Set<number>>(new Set());
@@ -422,6 +423,24 @@ export function FlagList({ envLabel, onTrackChange }: FlagListProps) {
   const totalFlagCount = flags.length;
   const filteredFlagCount = Object.values(groupedFlags).reduce((acc, curr) => acc + curr.length, 0);
 
+  const debounce = (func: any, delay: number | undefined) => {
+    let timeoutId: any;
+    return (...args: any) => {
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        func.apply(null, args);
+      }, delay);
+    };
+  };
+
+  const debouncedSetSearch = React.useCallback(debounce((value: string) => setSearch(value), 500), []);
+
+  const handleSearchChange = (e: { target: { value: React.SetStateAction<string>; }; }) => {
+    const value = e.target.value;
+    setSearchDisplay(value);
+    debouncedSetSearch(value);
+  };
+
   return (
     <div className="flex flex-col h-full overflow-hidden">
       <div className="p-4 border-b bg-card/50 flex flex-wrap items-center justify-between gap-4">
@@ -435,8 +454,8 @@ export function FlagList({ envLabel, onTrackChange }: FlagListProps) {
             <Input 
               placeholder="Search flags..." 
               className="pl-9 bg-background" 
-              value={search}
-              onChange={e => setSearch(e.target.value)}
+              value={searchDisplay}
+              onChange={handleSearchChange}
               disabled={totalFlagCount === 0}
             />
           </div>
