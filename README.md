@@ -16,3 +16,22 @@ git clone https://github.com/cb-mlittle/flagforge && cd flagforge && docker comp
 ```
 
 Once the build completes, visit [http://localhost:3000/](http://localhost:3000/) in your browser.
+
+## Running
+
+After installation, to run FlagForge after closing (or reboot), navigate to your Git checkout, make sure Docker is running, and then run this command from a command line:
+```bash
+docker compose up -d
+```
+
+Then, visit [http://localhost:3000/](http://localhost:3000/) in your browser.
+
+## Updating
+
+Navigate to your Git checkout, and run the following commands:
+```bash
+git pull
+docker compose up --build -d
+```
+
+Then, visit [http://localhost:3000/](http://localhost:3000/) in your browser.
