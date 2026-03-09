@@ -84,7 +84,7 @@ export default function FlagForgeApp() {
           <span className="font-headline font-bold text-lg tracking-tight">FlagForge</span>
         </div>
         
-        <div className="flex-1 px-3 py-2">
+        <div className="flex-1 px-3 py-2 overflow-y-auto">
           <EnvironmentPanel 
             selectedEnv={selectedEnv} 
             onSelectEnv={setSelectedEnv} 
